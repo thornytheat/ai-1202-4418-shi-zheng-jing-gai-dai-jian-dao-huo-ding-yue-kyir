@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:18217:8000"
+    environment:
+      SEARCH_DB: /state/desk.sqlite3
+      SEARCH_OPERATOR_KEY: ${SEARCH_OPERATOR_KEY:-}
+      SEARCH_READER_KEYS: ${SEARCH_READER_KEYS:-}
+    volumes:
+      - register:/state
+    healthcheck:
+      test: ["CMD", "python3", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/healthz', timeout=2).close()"]
+      interval: 1s
+      timeout: 3s
+      retries: 12
+volumes:
+  register:

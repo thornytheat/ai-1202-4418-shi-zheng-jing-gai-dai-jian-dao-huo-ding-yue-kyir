@@ -1,0 +1,26 @@
+{
+  "per_channel": 22,
+  "candidate_limit": 30,
+  "rrf_floor": 12,
+  "display_limit": 8,
+  "max_request": 2000,
+  "weights": {
+    "terms": 1.0,
+    "part_tokens": 0.72,
+    "prior_turn": 0.45
+  },
+  "legacy_factor": 0.016666666666666666,
+  "signal_max": 10000000.0,
+  "feature_ttl": 500,
+  "preferred_observer": "registered",
+  "quantile_pct": 70,
+  "half_life": 75,
+  "event_horizon": 604800,
+  "actions": [
+    "acknowledge"
+  ],
+  "shared_history": false,
+  "citations": false,
+  "collective_amount": false,
+  "measurement_tolerance": 3
+}

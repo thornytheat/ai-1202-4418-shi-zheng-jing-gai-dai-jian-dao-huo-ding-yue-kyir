@@ -1,0 +1,185 @@
+{
+  "catalog": {
+    "draft": "morning-register",
+    "expected_generation": 0,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "restock-north",
+        "title": "检修井盖北区可替件",
+        "detail": "替件来源单位标注井框槽跨度及载重记录。",
+        "source": "登记点1",
+        "district": "北区",
+        "category": "承载等级甲",
+        "partner": "compatible-primer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000000,
+        "closes": 2051193600,
+        "capacity": 5,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.92,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "restock-central",
+        "title": "检修井盖雨水批",
+        "detail": "新到库存需用于雨排井框补齐，领用后需要签收。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "承载等级乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 2051193660,
+        "capacity": 7,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.83,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "restock-west",
+        "title": "检修井盖复核批",
+        "detail": "供应商注明需同批次复核框沿。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "承载等级甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 1,
+        "identifier": "restock-training",
+        "title": "检修井盖跨标存疑",
+        "detail": "跨度标识不一，台账等待供方确认。",
+        "source": "登记点4",
+        "district": "东区",
+        "category": "承载等级丙",
+        "partner": "specialty-layer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000036,
+        "closes": 2051193780,
+        "capacity": 2,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.42,
+        "flags": [
+          "supplier_disputed"
+        ]
+      }
+    ]
+  },
+  "publication": {
+    "draft": "morning-register",
+    "effective_at": 1780000000
+  },
+  "lexicon": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "entries": [
+      {
+        "source": "井框替换",
+        "target": "检修井盖",
+        "priority": 20
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rules": []
+  },
+  "observations": {
+    "expected_generation": 0,
+    "effective_at": 1780000000,
+    "rows": [
+      {
+        "identifier": "restock-north",
+        "field": "arrival_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 2.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "restock-central",
+        "field": "arrival_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 1,
+        "unit": "min",
+        "value": 360.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "restock-west",
+        "field": "arrival_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 8.0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "restock-training",
+        "field": "arrival_hours",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 1.0,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "first-look",
+    "subject": "sample-reader",
+    "text": "井框替换",
+    "at": 1780000400,
+    "amount": 1,
+    "span_mm": 450.0,
+    "limit": 4
+  }
+}

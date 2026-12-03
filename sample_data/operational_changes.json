@@ -1,0 +1,242 @@
+{
+  "catalog": {
+    "draft": "late-feed",
+    "expected_generation": 1,
+    "changes": [
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "restock-new",
+        "title": "检修井盖新到备件",
+        "detail": "备件新到仓，说明书标注可复用旧框。",
+        "source": "登记点5",
+        "district": "南区",
+        "category": "承载等级乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000048,
+        "closes": 2051193840,
+        "capacity": 8,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.95,
+        "flags": []
+      },
+      {
+        "identifier": "restock-training",
+        "operation": "withdraw",
+        "sequence": 2
+      },
+      {
+        "operation": "upsert",
+        "sequence": 0,
+        "identifier": "restock-west",
+        "title": "检修井盖复核批",
+        "detail": "供应商注明需同批次复核框沿。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "承载等级甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 5,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "restock-west",
+        "title": "检修井盖复核批",
+        "detail": "供应商注明需同批次复核框沿。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "承载等级甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 8,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "restock-west",
+        "title": "检修井盖复核批",
+        "detail": "供应商注明需同批次复核框沿。",
+        "source": "登记点3",
+        "district": "北区",
+        "category": "承载等级甲",
+        "partner": "specialty-layer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000024,
+        "closes": 2051193720,
+        "capacity": 9,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.76,
+        "flags": []
+      },
+      {
+        "operation": "upsert",
+        "sequence": 2,
+        "identifier": "restock-empty",
+        "title": "检修井盖雨水批",
+        "detail": "新到库存需用于雨排井框补齐，领用后需要签收。",
+        "source": "登记点2",
+        "district": "中区",
+        "category": "承载等级乙",
+        "partner": "compatible-primer",
+        "tags": [
+          "检修井盖",
+          "市政管养"
+        ],
+        "audience": [
+          "public"
+        ],
+        "opens": 1780000012,
+        "closes": 1780000000,
+        "capacity": 7,
+        "span_mm": 450.0,
+        "fallback": 8,
+        "quality": 0.83,
+        "flags": []
+      }
+    ]
+  },
+  "publication": {
+    "draft": "late-feed",
+    "effective_at": 1780000600
+  },
+  "lexicon": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "entries": [
+      {
+        "source": "井框替换",
+        "target": "",
+        "priority": 40
+      },
+      {
+        "source": "井框替换",
+        "target": "检修井盖",
+        "priority": 23
+      },
+      {
+        "source": "市政管养",
+        "target": "检修井盖",
+        "priority": 12
+      }
+    ]
+  },
+  "policy": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rules": [
+      {
+        "kind": "suspend",
+        "selector": "identifier",
+        "subject": "restock-north",
+        "opens": 1780000600,
+        "closes": 2051193600,
+        "reason": "cover_batch_hold"
+      }
+    ]
+  },
+  "observations": {
+    "expected_generation": 1,
+    "effective_at": 1780000600,
+    "rows": [
+      {
+        "identifier": "restock-new",
+        "field": "arrival_hours",
+        "sampled": 1780000590,
+        "received": 1780000615,
+        "schema": 2,
+        "unit": "h",
+        "value": 5,
+        "origin": "registered"
+      },
+      {
+        "identifier": "restock-central",
+        "field": "arrival_hours",
+        "sampled": 1780000598,
+        "received": 1780000623,
+        "schema": 4,
+        "unit": "min",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "restock-west",
+        "field": "arrival_hours",
+        "sampled": 1780000900,
+        "received": 1780000925,
+        "schema": 2,
+        "unit": "h",
+        "value": 0,
+        "origin": "registered"
+      },
+      {
+        "identifier": "restock-west",
+        "field": "arrival_hours",
+        "sampled": 1780000612,
+        "received": 1780000608,
+        "schema": 2,
+        "unit": "h",
+        "value": 20,
+        "origin": "registered"
+      },
+      {
+        "identifier": "restock-west",
+        "field": "unmapped_metric",
+        "sampled": 1780000240,
+        "received": 1780000265,
+        "schema": 2,
+        "unit": "h",
+        "value": 1,
+        "origin": "registered"
+      }
+    ]
+  },
+  "query": {
+    "request_id": "after-feed",
+    "subject": "sample-reader",
+    "text": "井框替换",
+    "at": 1780000680,
+    "amount": 1,
+    "span_mm": 450.0,
+    "limit": 4
+  }
+}
