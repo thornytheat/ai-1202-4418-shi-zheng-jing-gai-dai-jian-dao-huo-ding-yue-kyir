@@ -12,6 +12,8 @@
 
 `POST /api/admin/stage` 使用 `draft, expected_generation, changes` 准备增量，`publish` 使用 `draft, effective_at` 签发，`restore` 使用 `target_generation, expected_generation, effective_at` 恢复旧内容并保留当前游标。相同编号和版本的相同操作可重试，提交到旧世代会得到 409。`restrictions` 用 `rules` 全量替换现行限制，包含 `kind, selector, subject, opens, closes, reason`。授权的 `subject` 为 `principal:role`，角色须出现在条目 `audience`。
 
+`POST /api/admin/retract` 使用 `draft, effective_at`（可选 `expected_generation`）撤回已签发的错误批次，返回新世代与 `restored`、`withdrawn`、`corrections` 三类货号。撤回以 `draft` 寻址：同一笔撤回重试只生效一次，返回首次结果而不新增世代。错批独自改过的货号恢复到签发前内容，错批新增而无签发前内容的货号移出目录。错批之后补报库存但沿用错批井框跨度的货号被裁定为不可生效（移出目录）；重新核验井框跨度的补报才回到候选；补报仅改动未受错批影响的字段时，该字段保留而井框跨度回退。已撤回的批次不能再签发（`draft_retracted`，409）。撤回与另一批并发签发时，被裁定货号以撤回结果为准，其余无关货号仍按 `effective_at` 原定时间上市。
+
 ## 检索与在线特征
 
 主通道采用BM25 倒排，只统计可见且通过准入的目录。第二候选来源为 `part_tokens`。系统以 `weight / (rrf_floor + rank)` 合并两个通道，原始分数不跨通道直接比较。名次和平分按标识稳定打破。

@@ -88,6 +88,10 @@ CREATE TABLE IF NOT EXISTS actions (
     PRIMARY KEY(principal, action_id)
 );
 CREATE INDEX IF NOT EXISTS actions_item ON actions(item_id, kind, happened);
+CREATE TABLE IF NOT EXISTS retractions (
+    draft_id TEXT PRIMARY KEY, effective_at INTEGER NOT NULL, ticket INTEGER NOT NULL,
+    origin INTEGER NOT NULL, outcome TEXT NOT NULL
+);
 '''
 
 
@@ -204,3 +208,25 @@ class RestockJournal:
     def save_action(self, stockkeeper_principal, action_id, request_id, item_id, kind, happened, extra):
         statement = 'INSERT INTO actions(extra,happened,kind,item_id,request_id,action_id,principal) VALUES (?,?,?,?,?,?,?)'
         self.sql.execute(statement,[encoded(extra),happened,kind,item_id,request_id,action_id,stockkeeper_principal])
+
+    def retraction(self, draft_id):
+        row = self.sql.execute('SELECT * FROM retractions WHERE draft_id=?', (draft_id,)).fetchone()
+        if not row:
+            return None
+        return {'draft_id': row['draft_id'], 'effective_at': row['effective_at'], 'ticket': row['ticket'],
+                'origin': row['origin'], 'outcome': json.loads(row['outcome'])}
+
+    def save_retraction(self, draft_id, effective_at, ticket, origin, outcome):
+        self.sql.execute('INSERT INTO retractions(draft_id,effective_at,ticket,origin,outcome) VALUES (?,?,?,?,?)',
+                         (draft_id, effective_at, ticket, origin, encoded(outcome)))
+
+    def retracted_regions(self, low, high):
+        """Retraction editions and the identifiers each adjudicated."""
+        rows = self.sql.execute('SELECT ticket,origin,outcome FROM retractions WHERE ticket>? AND ticket<=? ORDER BY ticket',
+                                (low, high)).fetchall()
+        regions = []
+        for row in rows:
+            outcome = json.loads(row['outcome'])
+            adjudicated = set(outcome.get('restored', ())) | set(outcome.get('withdrawn', ())) | set(outcome.get('corrections', ()))
+            regions.append((row['origin'], row['ticket'], adjudicated))
+        return regions

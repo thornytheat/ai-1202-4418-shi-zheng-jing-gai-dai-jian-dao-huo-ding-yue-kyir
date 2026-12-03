@@ -25,7 +25,7 @@ python3 -m coverwatch versions
 python3 -m coverwatch serve --seed
 ```
 
-`--input` 可以读取由 `working_register.json` 的 `query` 对象另存的请求。`load` 接收登记、签发、恢复、词典、限制和观测 JSON。
+`--input` 可以读取由 `working_register.json` 的 `query` 对象另存的请求。`load` 接收登记、签发、撤回、恢复、词典、限制和观测 JSON。
 
 ## Compose
 

@@ -27,7 +27,8 @@ class RestockDesk:
         self.decider = SubscriptionOrderDeskDecision(settings)
         self.receipts = ReceivedNoticesReceipts(settings)
         self.experiments = None
-        self.commands = {'stage': self.catalog.stage, 'publish': self.catalog.publish, 'restore': self.catalog.restore,
+        self.commands = {'stage': self.catalog.stage, 'publish': self.catalog.publish, 'retract': self.catalog.retract,
+                         'restore': self.catalog.restore,
                          'lexicon': self.rewrite.update, 'restrictions': self.policies.update,
                          'observations': self.features.append}
         self.streams = ['catalog', 'lexicon', 'restrictions', 'observations']

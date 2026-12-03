@@ -88,6 +88,20 @@ class TestBusinessEntry(unittest.TestCase):
         with self.desk.ledger.transaction() as tx:
             self.assertEqual(tx.sql.execute('SELECT COUNT(*) FROM receipts').fetchone()[0],1)
 
+    def test_http_retraction_uses_the_original_signing_entry_and_requires_operator(self):
+        with running(self.desk) as site:
+            self.assertIn('POST /api/admin/retract', ask(site,'/routes')[1]['routes'])
+            self.assertEqual(ask(site,'/api/admin/retract',{'draft':'morning-register','effective_at':self.now})[0],401)
+            report = follow_changes(self.desk, self.modified)
+            self.assertEqual(report['publication']['edition']['generation'],2)
+            status, body = ask(site,'/api/admin/retract',{'draft':'late-feed','effective_at':self.now+200},token='terminal-operator')
+            self.assertEqual(status,200)
+            self.assertEqual(body['edition']['generation'],3)
+            self.assertEqual(ask(site,'/api/admin/retract',{'draft':'late-feed','effective_at':self.now+200},token='terminal-operator')[1], body)
+            self.now = self.now + 200
+            self.assertNotIn('restock-new', {line['identifier'] for line in self.desk.search(
+                {'request_id':'post-retract','text':'井框替换','at':self.now,'amount':1,'limit':4,'span_mm':450.0},'reader')['arrival_notices']})
+
     def test_rollback_must_not_resurrect_suspended_result(self):
         # TRAP-35
         follow_changes(self.desk, self.modified)
@@ -101,3 +115,29 @@ class TestBusinessEntry(unittest.TestCase):
         self.assertEqual(result['binding']['query_editions']['catalog']['generation'],3)
         self.assertEqual(result['retrieval']['fallback'],'all_candidates_filtered')
         self.assertEqual(result['arrival_notices'],[])
+
+    def test_retracted_batch_feeds_the_next_subscription_from_the_corrected_catalog(self):
+        now = self.now
+        row = self.sample['catalog']['changes'][0]
+        bad_north = dict(row, sequence=2, category='承载等级丙', span_mm=row['span_mm'] + 30.0)
+        bad_new = dict(row, identifier='restock-bad', sequence=1, title='检修井盖错批新增',
+                       category='承载等级丙', span_mm=row['span_mm'] + 30.0)
+        self.desk.manage('stage', dict(self.sample['catalog'], draft='bad-batch', expected_generation=1,
+                                       changes=[{'operation':'upsert', **bad_north}, {'operation':'upsert', **bad_new}]))
+        self.desk.manage('publish', {'draft':'bad-batch','effective_at':now+10})
+        # A later stock report restocks the bad identifier but keeps its frame span.
+        self.desk.manage('stage', dict(self.sample['catalog'], draft='stock-report', expected_generation=2,
+                                       changes=[{'operation':'upsert', **dict(bad_new, sequence=2, capacity=9)}]))
+        self.desk.manage('publish', {'draft':'stock-report','effective_at':now+20})
+        self.now = now + 40
+        retracted = self.desk.manage('retract', {'draft':'bad-batch','effective_at':now+30})
+        self.assertEqual(retracted['edition']['generation'], 4)
+        self.assertEqual(sorted(retracted['withdrawn']), ['restock-bad'])
+        result = self.desk.search(self.sample['query'] | {'request_id':'after-retraction','at':self.now, 'span_mm':450.0}, 'reader')
+        self.assertEqual(result['binding']['query_editions']['catalog']['generation'], 4)
+        self.assertEqual([line['identifier'] for line in result['arrival_notices']],
+                         ['restock-north', 'restock-central', 'restock-west'])
+        # The retried retraction is a single outcome, not a second edition.
+        self.assertEqual(self.desk.manage('retract', {'draft':'bad-batch','effective_at':now+30}), retracted)
+        with self.desk.ledger.transaction() as tx:
+            self.assertEqual(tx.sql.execute('SELECT COUNT(*) FROM retractions').fetchone()[0], 1)
